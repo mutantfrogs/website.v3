@@ -1,6 +1,9 @@
 import Window from "../components/Window"
 import placeholder from "../assets/images/placeholder.gif"
-import Socials from "../components/Socials"
+import github from '../assets/images/github.png'
+import youtube from '../assets/images/youtube.png'
+import bluesky from '../assets/images/bluesky.png'
+import discord from '../assets/images/discord.png'
 
 function AboutPage() {
 
@@ -28,8 +31,24 @@ function AboutPage() {
                   please have a look around! there might even be a secret or two O_o
                 </p>
                 <img src={placeholder} style={{width:"300px"}}></img>
-                <Socials/>
-              </article>
+                <div className='flexRow'>
+                  <a target="_blank" href="https://bsky.app/profile/mutantfro.gs">
+                      <img className="socialsBtn" src={bluesky} alt="Blue Sky" />
+                      </a>
+                  <a target="_blank" href="https://www.youtube.com/@mutantfrogs">
+                      <img className="socialsBtn" src={youtube} alt="YouTube" />
+                      </a>
+                  <a target="_blank" href="https://github.com/mutantfrogs">
+                      <img className="socialsBtn" src={github} alt="GitHub" />
+                      </a>
+                  <a target="_blank" href="https://discord.com/users/272445901593903114">
+                      <img className="socialsBtn" src={discord} alt="Discord" />
+                      </a>
+              </div>
+              <div className='centeredText'>
+                <p> (i'm barely active on anything but this is where else you can find me!) </p>
+              </div>
+            </article>
           </div>  
         </div>
     </Window>
