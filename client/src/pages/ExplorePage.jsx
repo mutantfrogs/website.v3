@@ -96,8 +96,8 @@ function ExplorePage() {
       </Window>
 
       {/*modal*/}
-      <Modal isOpen={modalOpen} onClose={() => {setModalOpen(false)}}>
-        <Window className="pageWindow" title="🌎 picture viewer">
+      <Modal isOpen={modalOpen}>
+        <Window className="pageWindow" title="🌎 picture viewer" closeBtn={() => {setModalOpen(false)}}>
           <img 
             src={modalImage}
             className="exploreModalImage">  

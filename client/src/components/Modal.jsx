@@ -1,9 +1,9 @@
 //components that utilize modal must keep it's open state
-function Modal({isOpen, onClose, children}){
+function Modal({isOpen, children}){
     if(!isOpen) return null
 
     return(
-        <div className="overlay" onClick={onClose}>
+        <div className="overlay">
             {children}
         </div>
     )
