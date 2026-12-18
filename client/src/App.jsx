@@ -12,8 +12,10 @@ function App() {
 
   const [secrets, setSecrets] = useState(
     {
-      enableArtArchive:false,
-      enableHiddenNotes:false
+      artArchive:{seen: false, enabled: false, password: "oldskool",
+        description: "enables artwork from 2021 and earlier."},
+      hiddenNotes:{seen: false, enabled: false, password: "shadowrealm",
+        description: "enables notes that have been hidden from default view."},
     })
 
   return (

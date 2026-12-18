@@ -20,7 +20,7 @@ function ExplorePage() {
 
   const populateArt = (year) => {
     //return nothing if enableArtArchive cheatcode isn't actiavted
-    if(secrets.enableArtArchive == false && year < 2021){
+    if(secrets.artArchive.enabled == false && year < 2021){
       return
     }
     
@@ -85,8 +85,6 @@ function ExplorePage() {
                   {/*wip tab*/}
                   <div hidden={selectedTab !== debugTabId}>
                     <div className="flexColumn">
-                      <button onClick={() => {setSecrets(prev => ({...prev, enableArtArchive: !secrets.enableArtArchive}))}}>enableArtArchive</button>
-                      <button onClick={() => {setSecrets(prev => ({...prev, enableBannedNotes: !secrets.enableBannedNotes}))}}>enableBannedNotes</button>
                       <button onClick={() => {setModalOpen(true)}}>enableModal</button>
                     </div>
                   </div>
