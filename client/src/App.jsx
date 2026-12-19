@@ -25,7 +25,7 @@ function App() {
           <Header/>
           <Routes>
             <Route path='/' element={<AboutPage/>}></Route>
-            <Route path='/explore' element={<ExplorePage/>}></Route>
+            <Route path='/explore/:tab?/:post?' element={<ExplorePage/>}></Route>
             <Route path='/notes' element={<NotesPage/>}></Route>
           </Routes>
         </SecretContext>

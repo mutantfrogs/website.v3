@@ -27,6 +27,10 @@ body{
     text-align: center;
 }
 
+.removeLinkStyle{
+    text-decoration: none;
+}
+
 .overlay{
     position: fixed;
     top: 0;

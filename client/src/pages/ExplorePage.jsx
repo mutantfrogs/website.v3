@@ -1,22 +1,16 @@
-import { useState, useContext } from "react"
+import { useContext } from "react"
+import { Link, useParams, useNavigate } from "react-router"
 import { SecretContext } from "../context/SecretContext"
 import Window from "../components/Window"
 import Modal from "../components/Modal"
 import artData from "../assets/data/artwork.json"
 
 function ExplorePage() {
-  const {secrets, setSecrets} = useContext(SecretContext)
-
+  let routerNavigate = useNavigate();
+  let routerParams = useParams()
   const artTabId = "artwork"
   const debugTabId = "debug"
-  const [selectedTab, setSelectedTab] = useState(artTabId)
-
-  const [modalOpen, setModalOpen] = useState(false)
-  const [modalImage, setModalImage] = useState(null)
-
-  const updateTab = (tabId) => {
-    setSelectedTab(tabId)
-  }
+  const {secrets, setSecrets} = useContext(SecretContext)
 
   const populateArt = (year) => {
     //return nothing if enableArtArchive cheatcode isn't actiavted
@@ -30,10 +24,9 @@ function ExplorePage() {
     //create array of buttons
     const buttonData = filteredArt.map(x => (
       <button className="exploreMediaBtn">
-        <img 
-          src={`art/${year}/thumbnails/${x.id}.png`} 
-          onClick={() => {onClickArt(`art/${year}/${x.id}.${x.filetype}`)}}>
-        </img>
+        <Link to={`${x.id}`}>
+          <img src={`/art/${year}/thumbnails/${x.id}.png`}/>
+        </Link>
       </button>
     ))
 
@@ -50,9 +43,22 @@ function ExplorePage() {
       </div>
   }
 
-  const onClickArt = (imageSrc) => {
-    setModalOpen(true)
-    setModalImage(imageSrc)
+  const getArtPropety = (postId, property) => {
+    //return early if routerParam is not accessible
+    if(postId == null){
+      return
+    }
+
+    var art = artData.find(x => x.id == postId)
+    
+    switch(property){
+      case 'src':
+        return `/art/${art.year}/${art.id}.${art.filetype}`
+      case 'title':
+        return `🌎 ${art.id}.${art.filetype}`;
+      case 'description':
+        return art.description;
+    }
   }
 
   return(
@@ -63,12 +69,16 @@ function ExplorePage() {
           <div className="flexColumn pageSpacer">
             <div>
               <menu role="tablist" style={{marginLeft:"40px"}}>
-                <button aria-selected={selectedTab === artTabId} aria-controls={artTabId} onClick={() => updateTab(artTabId)}>{artTabId}</button>
-                <button aria-selected={selectedTab === debugTabId} aria-controls={debugTabId} onClick={() => updateTab(debugTabId)}>{debugTabId}</button>
+                  <Link to='/explore/artwork' className="removeLinkStyle">
+                    <button aria-selected={routerParams.tab === artTabId} aria-controls={artTabId}>{artTabId}</button>
+                  </Link>
+                  <Link to='/explore/debug' className="removeLinkStyle">
+                    <button aria-selected={routerParams.tab === debugTabId} aria-controls={debugTabId}>{debugTabId}</button>
+                  </Link>
               </menu>
                 <article role="tabpanel" className="pageArticle">
                   {/*art tab*/}
-                  <div hidden={selectedTab !== artTabId}>
+                  <div hidden={routerParams.tab !== artTabId}>
                     {populateArt(2026)}
                     {populateArt(2025)}
                     {populateArt(2024)}
@@ -83,9 +93,9 @@ function ExplorePage() {
                   </div>
 
                   {/*wip tab*/}
-                  <div hidden={selectedTab !== debugTabId}>
+                  <div hidden={routerParams.tab !== debugTabId}>
                     <div className="flexColumn">
-                      <button onClick={() => {setModalOpen(true)}}>enableModal</button>
+                      <button>placeholder</button>
                     </div>
                   </div>
                 </article>
@@ -94,11 +104,14 @@ function ExplorePage() {
       </Window>
 
       {/*modal*/}
-      <Modal isOpen={modalOpen}>
-        <Window className="pageWindow" title="🌎 picture viewer" closeBtn={() => {setModalOpen(false)}}>
+      <Modal isOpen={routerParams.post != null}>
+        <Window 
+          className="pageWindow" 
+          title={getArtPropety(routerParams.post, "title")} 
+          closeBtn={() => {routerNavigate(`/explore/${routerParams.tab}`)}}>
           <img 
-            src={modalImage}
-            className="exploreModalImage">  
+            className="exploreModalImage"
+            src={getArtPropety(routerParams.post, "src")}>
           </img>
         </Window>
       </Modal>

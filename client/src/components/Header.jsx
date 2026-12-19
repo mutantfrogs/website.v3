@@ -14,11 +14,17 @@ function Header(){
 
     //sets the header text based on what page user is currently on
     const getHeaderText = () => {
-        switch (location.pathname) {
-            case '/': return "about";
-            case '/explore': return "explore";
-            case '/notes': return "notes";
-            default: return "404";
+        if(location.pathname == '/'){
+            return "about"
+        }
+        else if(location.pathname.includes('/explore')){
+            return "explore"
+        }
+        else if(location.pathname.includes('/notes')){
+            return "notes"
+        }
+        else{
+            return "404"
         }
     };
 
@@ -56,7 +62,7 @@ function Header(){
                 className="headerWindow"
                 title="🐸 mutantfro.gs" 
                 helpBtn={() => {setModalOpen(true)}}
-                closeBtn={() => alert("This one is just for looks :P")}>
+                closeBtn={() => {}}>
                 <div>
                     <Splashtext/>
                     <h1 className="headerText">{getHeaderText()}</h1>
@@ -64,7 +70,7 @@ function Header(){
                         <Link to="/">
                             <button className='headerNavigationBtn'>about</button>
                             </Link>
-                        <Link to="/explore">
+                        <Link to="/explore/artwork">
                             <button className='headerNavigationBtn'>explore</button>
                             </Link>
                         <Link to="/notes">
