@@ -1,4 +1,4 @@
-import { useContext } from "react"
+import { useState, useContext } from "react"
 import { Link, useParams, useNavigate } from "react-router"
 import { SecretContext } from "../context/SecretContext"
 import Window from "../components/Window"
@@ -11,6 +11,7 @@ function ExplorePage() {
   const artTabId = "artwork"
   const debugTabId = "debug"
   const {secrets, setSecrets} = useContext(SecretContext)
+  const [isLoading, setIsLoading] = useState(true)
 
   const populateArt = (year) => {
     //return nothing if enableArtArchive cheatcode isn't actiavted
@@ -23,9 +24,11 @@ function ExplorePage() {
 
     //create array of buttons
     const buttonData = filteredArt.map(x => (
-      <button className="exploreMediaBtn">
+      <button key={x.id} className="exploreMediaBtn">
         <Link to={`${x.id}`}>
-          <img src={`/art/${year}/thumbnails/${x.id}.png`}/>
+          <img 
+            src={`/art/${year}/thumbnails/${x.id}.png`}
+            onClick={() => {setIsLoading(true)}}/>
         </Link>
       </button>
     ))
@@ -109,10 +112,18 @@ function ExplorePage() {
           className="pageWindow" 
           title={getArtPropety(routerParams.post, "title")} 
           closeBtn={() => {routerNavigate(`/explore/${routerParams.tab}`)}}>
+          {/*progress bar style in JSX because wasn't cenetering correctly as a class*/}
+          {isLoading && <progress style={{    
+            position: 'absolute',
+            zIndex: 10000,
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)'}}
+            />}
           <img 
             className="exploreModalImage"
-            src={getArtPropety(routerParams.post, "src")}>
-          </img>
+            src={getArtPropety(routerParams.post, "src")}
+            onLoad={() => {setIsLoading(false)}}/>
         </Window>
       </Modal>
     </div>
