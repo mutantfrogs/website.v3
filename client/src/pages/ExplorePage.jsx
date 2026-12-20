@@ -14,7 +14,7 @@ function ExplorePage() {
   const [isLoading, setIsLoading] = useState(true)
 
   const populateArt = (year) => {
-    //return nothing if enableArtArchive cheatcode isn't actiavted
+    //return nothing if enableArtArchive secret isn't actiavted
     if(secrets.artArchive.enabled == false && year < 2021){
       return
     }
@@ -109,7 +109,7 @@ function ExplorePage() {
       {/*modal*/}
       <Modal isOpen={routerParams.post != null}>
         <Window 
-          className="pageWindow" 
+          className="exploreModalWindow" 
           title={getArtPropety(routerParams.post, "title")} 
           closeBtn={() => {routerNavigate(`/explore/${routerParams.tab}`)}}>
           {/*progress bar style in JSX because wasn't cenetering correctly as a class*/}
